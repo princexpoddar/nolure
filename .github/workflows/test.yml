@@ -12,3 +12,7 @@ jobs:
         with:
           node-version: ${{ matrix.node }}
       - run: npm test
+      - uses: ./
+        with:
+          files: examples/good.txt
+          company: ShopKaro

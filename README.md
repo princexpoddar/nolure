@@ -36,6 +36,15 @@ node cli.js dates 2024-03-01                                     # when the 3-ye
 
 The web page shows your notice next to a scammer's version of it. It runs entirely in your browser, so what you paste is never sent anywhere.
 
+As a GitHub Action:
+
+```yaml
+- uses: princexpoddar/nolure@main
+  with:
+    files: notices/*.txt
+    company: Acme
+```
+
 In code:
 
 ```js
