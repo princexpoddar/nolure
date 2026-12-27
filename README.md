@@ -2,6 +2,17 @@
 
 Checks "we're about to erase your data" notices for anything a scammer could swap out.
 
+```
+$ nolure lint --company ShopKaro examples/bad.txt examples/good.txt
+FAIL examples/bad.txt
+  link       "shopkaro.example/keep"
+             Remove it. Say "open the app yourself" instead.
+  phone      "98765 43210"
+             Remove it. Point to the help section inside the app.
+  ...
+ok   examples/good.txt
+```
+
 ## Why
 
 Rule 8(2) of India's DPDP Rules starts on 13 May 2027. It makes large shopping, social and gaming apps warn people who've been inactive for 3 years that their data will be erased unless they log in, get in touch or use their data rights.
@@ -16,6 +27,11 @@ Needs Node 20 or later. There's nothing to install.
 
 ```
 npm run web                                                      # the web page, at localhost:4173
+node cli.js draft --company Acme --date 2028-11-13 --lang hi     # safe wording, en or hi
+node cli.js lint --company Acme notice.txt                       # pass only that wording
+node cli.js lint --loose notice.txt                              # only look for known lures
+node cli.js check message.txt                                    # check a message you received
+node cli.js dates 2024-03-01                                     # when the 3-year clock runs out
 ```
 
 The web page shows your notice next to a scammer's version of it. It runs entirely in your browser, so what you paste is never sent anywhere.
@@ -31,9 +47,9 @@ isApproved(notice, { company: 'Acme' });           // true only for the approved
 
 ## How the gate works
 
-`isApproved` doesn't try to judge your notice. It builds the approved wording from the company name and data list you give it, and passes the notice only if it matches. The one thing it reads from the notice is the date, which has to be real and not before 13 November 2028.
+`lint` doesn't try to judge your notice. It builds the approved wording from the company name and data list you give it, and passes the file only if it matches. The one thing it reads from the file is the date, which has to be real and not before 13 November 2028.
 
-So any other wording fails, including wording that's harmless. To use your own, have someone check it, save it with a `{date}` gap (plus `{company}` and `{data}` if you want them) and pass its text as `template`.
+So any other wording fails, including wording that's harmless. To use your own, have someone check it, save it with a `{date}` gap (plus `{company}` and `{data}` if you want them) and pass it with `--template file.txt`.
 
 The first version filled those gaps from the notice itself. A review got "share your OTP with our agent" through the data list, so I rebuilt it. Those tricks are now tests.
 
