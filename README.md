@@ -21,6 +21,12 @@ import { findLures } from 'nolure';
 findLures('Tap here to keep your account'); // what to remove, and why
 ```
 
+## The dates
+
+The 3-year clock runs from someone's last activity or "the commencement of" the Rules, whichever is later. The Rules commence in stages and don't say which stage counts, so nolure shows both: November 2028 or May 2030 for anyone inactive since before then. [tcsa.in](https://www.tcsa.in/learn/is-the-dpdp-act-in-force), [dpdprules.org](https://dpdprules.org/blog/dpdp-retention-rule-8-explained) and [dpdpa.com](https://www.dpdpa.com/templates/dpdp-erasure-notice-48-hours.html) got to November 2028 first.
+
+This covers only the 3-year rule. Companies can delete data earlier under their own policies or other parts of the Act.
+
 ## What it can't do
 
 - Catch every lure. Patterns miss things, so a quiet result means "nothing obvious", not "safe".
