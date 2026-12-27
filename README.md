@@ -14,11 +14,18 @@ You can't stop scammers copying a notice. But if your real ones never have a lin
 
 Needs Node 20 or later. There's nothing to install.
 
+```
+npm run web                                                      # the web page, at localhost:4173
+```
+
+The web page shows your notice next to a scammer's version of it. It runs entirely in your browser, so what you paste is never sent anywhere.
+
 In code:
 
 ```js
-import { isApproved, lintNotice } from 'nolure';
+import { forgeCopy, isApproved, lintNotice } from 'nolure';
 lintNotice('Tap here to keep your account').lures; // what to remove, and why
+forgeCopy('Log in at acme.example').parts;         // the scammer's version, with changes marked
 isApproved(notice, { company: 'Acme' });           // true only for the approved wording
 ```
 

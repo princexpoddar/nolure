@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Check a data-deletion message, or write one that stays harmless when scammers copy it.">
+<title>nolure</title>
+<link rel="stylesheet" href="web/style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Could a scammer copy this message?</h1>
+    <p>India's new data rules will make big apps warn inactive users before erasing their data. Those warnings look a lot like scams. Paste one to see how easily it can be faked. It stays in your browser.</p>
+  </header>
+
+  <div class="modes" role="group" aria-label="What do you want to do?">
+    <button type="button" id="mode-lint" aria-pressed="true">I'm writing a notice</button>
+    <button type="button" id="mode-check" aria-pressed="false">I received a message</button>
+  </div>
+
+  <div id="company-field">
+    <label for="company">Company or app name</label>
+    <input id="company" value="ShopKaro" autocomplete="off">
+  </div>
+
+  <label for="message" id="message-label">Your notice</label>
+  <textarea id="message" rows="7" spellcheck="false"></textarea>
+  <div class="row">
+    <button type="button" class="plain" id="example">Try one with a link</button>
+    <button type="button" class="plain" id="draft">Try the safe wording</button>
+  </div>
+
+  <section id="result" aria-live="polite"></section>
+
+  <section id="dates">
+    <h2>When can you erase?</h2>
+    <label for="last-active">Last active on</label>
+    <input type="date" id="last-active" value="2024-03-01">
+    <div id="date-result" aria-live="polite"></div>
+  </section>
+
+  <footer>
+    <p>Based on Rule 8 and the Third Schedule of the DPDP Rules, 2025. Not legal advice. It can miss things: opening the app yourself is always the safe move.</p>
+  </footer>
+</main>
+<script type="module" src="web/app.js"></script>
+</body>
+</html>

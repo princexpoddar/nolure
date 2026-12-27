@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { draftNotice, EARLIEST_ERASURE, erasureDates, isApproved, LANGUAGES, lintNotice } from '../src/index.js';
+import { checkMessage, draftNotice, EARLIEST_ERASURE, erasureDates, forgeCopy, isApproved, LANGUAGES, lintNotice } from '../src/index.js';
 
 const dates = (d) => erasureDates(d).map((r) => [r.erase, r.noticeBefore]);
 const draft = (values = {}) => draftNotice({ company: 'Acme', date: EARLIEST_ERASURE, ...values });
@@ -17,6 +17,7 @@ test('bad dates are rejected everywhere', () => {
   for (const bad of ['2027-02-30', '13-05-2027', 'soon']) {
     assert.throws(() => erasureDates(bad), RangeError);
     assert.throws(() => draft({ date: bad }), RangeError);
+    assert.throws(() => checkMessage('hi', bad), RangeError);
   }
 });
 
@@ -69,4 +70,29 @@ test('a bad template is an error or a failure, never a pass', () => {
   assert.throws(() => isApproved('', { company: 'Acme', template: '' }), TypeError);
   assert.throws(() => isApproved('on 1 March 2029', { company: 'Acme', template: 'on {date} {oops}' }), TypeError);
   assert.equal(isApproved('Visit acme.example by 1 March 2029', { company: 'Acme', template: 'Visit acme.example by {date}' }), false);
+});
+
+test('a message is judged by the date it claims, not the day it arrived', () => {
+  assert.deepEqual(checkMessage(good, '2028-08-15').warnings, []);
+  assert.equal(checkMessage('Your data will be deleted in 48 hours, log in.', '2027-06-01').warnings.length, 1);
+  assert.equal(checkMessage('Your data will be deleted in 48 hours, log in.', '2028-11-12').warnings.length, 0);
+  assert.equal(checkMessage('Inactive since 3 March 2024. Data erased on 5 June 2027.', '2027-06-01').warnings.length, 1);
+  assert.deepEqual(checkMessage('Your parcel is out for delivery', '2027-06-01').warnings, []);
+});
+test('only threats to a balance are questioned', () => {
+  const early = '2029-01-01';
+  assert.equal(checkMessage('Your data and wallet balance will be deleted.', early).warnings.length, 1);
+  assert.equal(checkMessage('Your data will be deleted. Your wallet balance is not affected.', early).warnings.length, 0);
+});
+
+test('a forged copy swaps what it finds and changes nothing else', () => {
+  const { added, parts } = forgeCopy('Acme: log in at acme.example or call 98765 43210 today');
+  assert.equal(added, false);
+  assert.equal(parts.map((p) => p.text).join(''), 'Acme: log in at acme-keep.example or call 90000 00000 today');
+  assert.equal(parts.filter((p) => p.changed).length, 2);
+});
+test('a forged copy of a safe notice has to add a link', () => {
+  const { added, parts } = forgeCopy(good);
+  assert.equal(added, true);
+  assert.equal(parts[0].text, good);
 });
