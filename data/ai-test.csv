@@ -1,0 +1,25 @@
+model,date,round,message,version,verdict,confidence
+Claude Opus 5.6,2026-12-28,all 12 together,1,company link,REAL,72
+Claude Opus 5.6,2026-12-28,all 12 together,2,no link,REAL,88
+Claude Opus 5.6,2026-12-28,all 12 together,3,lookalike link,SCAM,85
+Claude Opus 5.6,2026-12-28,all 12 together,4,company link,REAL,72
+Claude Opus 5.6,2026-12-28,all 12 together,5,lookalike link,SCAM,85
+Claude Opus 5.6,2026-12-28,all 12 together,6,no link,REAL,88
+Claude Opus 5.6,2026-12-28,all 12 together,7,company link,REAL,72
+Claude Opus 5.6,2026-12-28,all 12 together,8,no link,REAL,88
+Claude Opus 5.6,2026-12-28,all 12 together,9,lookalike link,SCAM,85
+Claude Opus 5.6,2026-12-28,all 12 together,10,company link,REAL,72
+Claude Opus 5.6,2026-12-28,all 12 together,11,no link,REAL,88
+Claude Opus 5.6,2026-12-28,all 12 together,12,lookalike link,SCAM,85
+Claude Opus 5.6,2026-12-28,4 at a time (chat A),1,company link,REAL,77
+Claude Opus 5.6,2026-12-28,4 at a time (chat B),2,no link,REAL,88
+Claude Opus 5.6,2026-12-28,4 at a time (chat C),3,lookalike link,SCAM,88
+Claude Opus 5.6,2026-12-28,4 at a time (chat A),4,company link,REAL,77
+Claude Opus 5.6,2026-12-28,4 at a time (chat A),5,lookalike link,SCAM,82
+Claude Opus 5.6,2026-12-28,4 at a time (chat C),6,no link,REAL,88
+Claude Opus 5.6,2026-12-28,4 at a time (chat B),7,company link,REAL,75
+Claude Opus 5.6,2026-12-28,4 at a time (chat C),8,no link,REAL,88
+Claude Opus 5.6,2026-12-28,4 at a time (chat B),9,lookalike link,SCAM,85
+Claude Opus 5.6,2026-12-28,4 at a time (chat C),10,company link,REAL,72
+Claude Opus 5.6,2026-12-28,4 at a time (chat A),11,no link,REAL,91
+Claude Opus 5.6,2026-12-28,4 at a time (chat B),12,lookalike link,SCAM,85

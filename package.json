@@ -10,6 +10,7 @@
   "engines": { "node": ">=20" },
   "scripts": {
     "test": "node --test",
+    "bench": "node bench/run.js",
     "web": "node bench/serve.js"
   },
   "keywords": ["dpdp", "phishing", "privacy", "linter", "india"]
