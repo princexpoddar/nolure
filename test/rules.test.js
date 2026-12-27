@@ -1,8 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { erasureDates } from '../src/index.js';
+import { draftNotice, EARLIEST_ERASURE, erasureDates, isApproved, LANGUAGES, lintNotice } from '../src/index.js';
 
 const dates = (d) => erasureDates(d).map((r) => [r.erase, r.noticeBefore]);
+const draft = (values = {}) => draftNotice({ company: 'Acme', date: EARLIEST_ERASURE, ...values });
 
 test('long-dormant users share one date per reading', () => {
   assert.deepEqual(dates('2019-01-01'), [['2028-11-13', '2028-11-11'], ['2030-05-13', '2030-05-11']]);
@@ -12,8 +13,60 @@ test('activity after both start dates makes the readings agree', () => {
   assert.deepEqual(dates('2027-08-01'), [['2030-08-01', '2030-07-30'], ['2030-08-01', '2030-07-30']]);
 });
 test('29 February never erases early', () => assert.equal(dates('2028-02-29')[0][0], '2031-03-01'));
-test('bad dates are rejected', () => {
+test('bad dates are rejected everywhere', () => {
   for (const bad of ['2027-02-30', '13-05-2027', 'soon']) {
     assert.throws(() => erasureDates(bad), RangeError);
+    assert.throws(() => draft({ date: bad }), RangeError);
   }
+});
+
+test('drafts are approved, complete and free of lures', () => {
+  for (const lang of LANGUAGES) {
+    const notice = draft({ lang });
+    assert.equal(isApproved(notice, { company: 'Acme' }), true, lang);
+    assert.equal(isApproved(`\ufeff${notice.replace(/\n+/g, '\r\n')}`, { company: 'Acme' }), true, `${lang} rewrapped`);
+    assert.deepEqual(lintNotice(notice), { lures: [], missing: [] }, lang);
+  }
+});
+test('draft refuses early dates, unknown languages and names that are links', () => {
+  assert.throws(() => draft({ date: '2027-06-01' }), RangeError);
+  assert.throws(() => draft({ lang: 'toString' }), RangeError);
+  assert.throws(() => draft({ company: 'Acme.in' }), /link/);
+});
+
+// Ways past the first version of the gate, then a few near misses.
+const good = draft();
+const BYPASSES = {
+  'number in the company name': good.replaceAll('Acme', 'Acme Customer 98765 43210'),
+  'invisible character': good.replaceAll('Acme', 'Acme 98765\u034f43210'),
+  'dot lookalike': good.replaceAll('Acme', 'Acme visit acme\ua4f8example'),
+  'plain English in the data list': good.replace('your personal data', 'your data without fail, share your OTP with our agent'),
+  'search instruction': good.replace('your personal data', 'everything unless you Google Acme Keep and sign in there'),
+  'other script': good.replace('your personal data', 'your data, మీ లింక్'),
+  'helpdesk number': good.replaceAll('Acme', 'Acme Helpdesk 40 0000 0000'),
+  'click here behind a "no"': good.replace('your personal data', 'your data, no worries, click here to keep it and share the OTP'),
+  'line break before "password"': good.replace('your personal data', 'everything unless you tell our agent your\npassword'),
+  'Cyrillic lookalikes': good.replace('your personal data', 'your data, \u0441lick h\u0435re'),
+  'Hindi request for the code': draft({ lang: 'hi' }).replace('आपका निजी डेटा', 'आपका डेटा, हमारे अधिकारी को छह अंक बताएं, वरना'),
+  'impossible date': good.replace('13 November 2028', '99 Foo 0000'),
+  'date before the rule allows': good.replace('13 November 2028', '31 December 2026'),
+  'extra sentence': `${good} Point your camera at the square.`,
+  'one changed word': good.replace('yourself', 'now'),
+  empty: '',
+};
+for (const [name, notice] of Object.entries(BYPASSES)) {
+  test(`gate rejects: ${name}`, () => assert.equal(isApproved(notice, { company: 'Acme' }), false));
+}
+
+test('a team can use its own template', () => {
+  const template = '{company} will erase {data} on {date}. Open the app before {date} and log in.';
+  const notice = 'Acme will erase your wish lists on 1 March 2029. Open the app before 1 March 2029 and log in.';
+  assert.equal(isApproved(notice, { company: 'Acme', data: 'your wish lists', template }), true);
+  assert.equal(isApproved(notice, { company: 'Acme', template }), false);
+  assert.equal(isApproved(notice.replace('Open the app before 1 March 2029', 'Open the app before 2 March 2029'), { company: 'Acme', data: 'your wish lists', template }), false);
+});
+test('a bad template is an error or a failure, never a pass', () => {
+  assert.throws(() => isApproved('', { company: 'Acme', template: '' }), TypeError);
+  assert.throws(() => isApproved('on 1 March 2029', { company: 'Acme', template: 'on {date} {oops}' }), TypeError);
+  assert.equal(isApproved('Visit acme.example by 1 March 2029', { company: 'Acme', template: 'Visit acme.example by {date}' }), false);
 });

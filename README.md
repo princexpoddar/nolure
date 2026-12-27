@@ -17,9 +17,18 @@ Needs Node 20 or later. There's nothing to install.
 In code:
 
 ```js
-import { findLures } from 'nolure';
-findLures('Tap here to keep your account'); // what to remove, and why
+import { isApproved, lintNotice } from 'nolure';
+lintNotice('Tap here to keep your account').lures; // what to remove, and why
+isApproved(notice, { company: 'Acme' });           // true only for the approved wording
 ```
+
+## How the gate works
+
+`isApproved` doesn't try to judge your notice. It builds the approved wording from the company name and data list you give it, and passes the notice only if it matches. The one thing it reads from the notice is the date, which has to be real and not before 13 November 2028.
+
+So any other wording fails, including wording that's harmless. To use your own, have someone check it, save it with a `{date}` gap (plus `{company}` and `{data}` if you want them) and pass its text as `template`.
+
+The first version filled those gaps from the notice itself. A review got "share your OTP with our agent" through the data list, so I rebuilt it. Those tricks are now tests.
 
 ## The dates
 
@@ -32,7 +41,7 @@ This covers only the 3-year rule. Companies can delete data earlier under their 
 - Catch every lure. Patterns miss things, so a quiet result means "nothing obvious", not "safe".
 - Stop a scammer adding a link to a copied notice. That only looks wrong if people know your real notices never have one, so tell them in the app too.
 - Tell you a message is genuine. It never says so.
-- Give legal advice.
+- Give legal advice. The built-in wording follows [Rule 8](https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf) but no lawyer has reviewed it.
 
 ## Where the idea comes from
 
