@@ -21,6 +21,10 @@ That's the same pattern as [CERT-In's sample phishing mail](https://www.csk.gov.
 
 You can't stop scammers copying a notice. But if your real ones never have a link, number or code, a plain copy only sends people to your real app. The scammer has to add something, and that gives the fake away.
 
+It's needed now. On 28 December 2026 I found [19 public versions of this notice](data/notices.csv): 2 published templates, 2 samples in articles and 15 in open-source code. 8 have a login link, 11 have a link, phone number or email, and none warns about scams. The rule doesn't mention links, so that isn't a breach. There are surely more I didn't find.
+
+I also wrote [12 test notices](data/ai-test-prompt.txt) for four made-up companies, three each, and asked Claude "real or scam?" Within each three, only the way to log in changed. Over [two rounds](data/ai-test.csv) it called all 8 lookalike links scams, and trusted all 8 links that just had the company's name in them, though it had no way to know who owned them. That's one model and a small test, so treat it as a hint.
+
 ## Try it
 
 Needs Node 20 or later. There's nothing to install.
@@ -62,6 +66,22 @@ So any other wording fails, including wording that's harmless. To use your own, 
 
 The first version filled those gaps from the notice itself. A review got "share your OTP with our agent" through the data list, so I rebuilt it. Those tricks are now tests.
 
+## How good is the pattern check?
+
+Not good enough to rely on, which is why the gate doesn't.
+
+`--loose` and the web page look for links, phone numbers, emails, social accounts, payment requests, codes, OTP requests, reply requests, app installs and QR codes, in English, Hindi, Hinglish, Tamil and Bengali. A separate AI agent wrote 360 messages without seeing the code, half of them harmless. Each set was scored once before I looked at it:
+
+| Set | Lures caught | Harmless passed |
+|---|---|---|
+| 1 | 52 of 60 | 59 of 60 |
+| 2, harder | 36 of 60 | 50 of 60 |
+| 3, harder | 27 of 60 | 50 of 60 |
+
+I fixed what I could after each round, so `npm run bench` now shows 159 of 180 and 172 of 180. Those messages have been seen, so expect new ones to score more like set 3.
+
+The gate passes none of the 360, harmless ones included, because none is the approved wording.
+
 ## The dates
 
 The 3-year clock runs from someone's last activity or "the commencement of" the Rules, whichever is later. The Rules commence in stages and don't say which stage counts, so nolure shows both: November 2028 or May 2030 for anyone inactive since before then. [tcsa.in](https://www.tcsa.in/learn/is-the-dpdp-act-in-force), [dpdprules.org](https://dpdprules.org/blog/dpdp-retention-rule-8-explained) and [dpdpa.com](https://www.dpdpa.com/templates/dpdp-erasure-notice-48-hours.html) got to November 2028 first.
@@ -70,7 +90,6 @@ This covers only the 3-year rule. Companies can delete data earlier under their 
 
 ## What it can't do
 
-- Catch every lure. Patterns miss things, so a quiet result means "nothing obvious", not "safe".
 - Stop a scammer adding a link to a copied notice. That only looks wrong if people know your real notices never have one, so tell them in the app too.
 - Tell you a message is genuine. It never says so.
 - Give legal advice. The built-in wording follows [Rule 8](https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf) but no lawyer has reviewed it.
