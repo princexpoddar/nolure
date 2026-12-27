@@ -1,0 +1,37 @@
+# nolure
+
+Checks "we're about to erase your data" notices for anything a scammer could swap out.
+
+## Why
+
+Rule 8(2) of India's DPDP Rules starts on 13 May 2027. It makes large shopping, social and gaming apps warn people who've been inactive for 3 years that their data will be erased unless they log in, get in touch or use their data rights.
+
+That's the same pattern as [CERT-In's sample phishing mail](https://www.csk.gov.in/documents/CERT-In%20NCSAM%20Book_20231002_182603_0000.pdf) (page 4): you've been inactive, you'll lose something, act now.
+
+You can't stop scammers copying a notice. But if your real ones never have a link, number or code, a plain copy only sends people to your real app. The scammer has to add something, and that gives the fake away.
+
+## Try it
+
+Needs Node 20 or later. There's nothing to install.
+
+In code:
+
+```js
+import { findLures } from 'nolure';
+findLures('Tap here to keep your account'); // what to remove, and why
+```
+
+## What it can't do
+
+- Catch every lure. Patterns miss things, so a quiet result means "nothing obvious", not "safe".
+- Stop a scammer adding a link to a copied notice. That only looks wrong if people know your real notices never have one, so tell them in the app too.
+- Tell you a message is genuine. It never says so.
+- Give legal advice.
+
+## Where the idea comes from
+
+Leaving links out of customer messages isn't new. [Lenny Zeltser](https://zeltser.com/customer-emails-like-phishing) wrote about it years ago, and [Singapore's banks agreed to drop them](https://www.mas.gov.sg/news/media-releases/2022/mas-and-abs-announce-measures-to-bolster-the-security-of-digital-banking) from customer emails and SMS in 2022. nolure turns it into a check for India's erasure notices. To run the 3-year clock itself, see [dpdp-kit](https://github.com/yogesh2902/dpdp-kit).
+
+## Licence
+
+MIT. Built with Claude Code for Irys Prove & Build.

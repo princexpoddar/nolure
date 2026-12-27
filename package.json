@@ -1,0 +1,14 @@
+{
+  "name": "nolure",
+  "version": "0.1.0",
+  "description": "Checks data-erasure notices for links, numbers and codes a scammer could swap out. Built for India's DPDP Rule 8(2).",
+  "type": "module",
+  "license": "MIT",
+  "exports": "./src/index.js",
+  "files": ["src"],
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": ["dpdp", "phishing", "privacy", "linter", "india"]
+}
