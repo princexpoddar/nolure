@@ -1,0 +1,31 @@
+name: nolure
+description: Fail the build if a data-erasure notice isn't the approved wording, or has a link, phone number or code in it.
+inputs:
+  files:
+    description: Notice files to check, separated by spaces. Globs work. Paths can't contain spaces.
+    required: true
+  company:
+    description: The company or app name used in the notice.
+    required: true
+  data:
+    description: The approved list of data being erased, if you don't use the default.
+    default: ''
+  template:
+    description: Your own approved template file, if you don't use the built-in wording.
+    default: ''
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version: 22
+    - shell: bash
+      env:
+        FILES: ${{ inputs.files }}
+        COMPANY: ${{ inputs.company }}
+        DATA: ${{ inputs.data }}
+        TEMPLATE: ${{ inputs.template }}
+      # failglob stops a mistyped path from passing. "--" stops a file name being read as an option.
+      run: |
+        shopt -s globstar failglob
+        node "$GITHUB_ACTION_PATH/cli.js" lint --company "$COMPANY" ${DATA:+--data "$DATA"} ${TEMPLATE:+--template "$TEMPLATE"} -- $FILES
