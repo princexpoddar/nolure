@@ -1,7 +1,8 @@
 #!/usr/bin/env node
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync, statSync } from 'node:fs';
+import { extname, join } from 'node:path';
 import { parseArgs } from 'node:util';
-import { checkMessage, draftNotice, erasureDates, forgeCopy, isApproved, lintNotice } from './src/index.js';
+import { checkMessage, draftNotice, erasureDates, forgeCopy, isApproved, lintNotice, scanText } from './src/index.js';
 
 const HELP = `nolure: check a data-erasure notice for anything a scammer could swap out
 
@@ -14,6 +15,8 @@ const HELP = `nolure: check a data-erasure notice for anything a scammer could s
         only look for known lures. Handy while drafting, not safe as a gate
   nolure forge <file>
         show a scammer's version, with [[ ]] around what they changed
+  nolure scan [folder or file...]
+        find erasure notices in a codebase, and what could be swapped in them
   nolure check <file> [--on YYYY-MM-DD]
         check a message you received
   nolure dates <last-active YYYY-MM-DD>
@@ -21,7 +24,7 @@ const HELP = `nolure: check a data-erasure notice for anything a scammer could s
 
   --json   machine-readable output. "-" reads from stdin
 
-lint exits 1 if any notice fails, 2 if it couldn't run.`;
+lint and scan exit 1 if they find a problem, 2 if they couldn't run.`;
 
 function read(file) {
   const text = readFileSync(file === '-' ? 0 : file, 'utf8');
@@ -31,6 +34,20 @@ function read(file) {
 
 // GitHub Actions treats a line starting with "::" as a command, so keep each lure on one line.
 const oneLine = (text) => text.replace(/\s+/g, ' ');
+
+const SKIP = /^(?:node_modules|vendor|dist|build|out|coverage|target|venv|__pycache__|\..+)$/;
+const SOURCE = /^\.(?:[cm]?[jt]sx?|vue|svelte|py|rb|php|java|kt|kts|swift|dart|go|rs|cs|scala|ex|exs|html?|hbs|ejs|erb|mjml|njk|liquid|twig|mdx?|txt|json|ya?ml|po|pot|arb|properties|xml|strings|resx|sql)$/i;
+
+function* sourceFiles(path) {
+  if (!statSync(path).isDirectory()) return yield path;
+  for (const entry of readdirSync(path, { withFileTypes: true })) {
+    if (SKIP.test(entry.name)) continue;
+    const full = join(path, entry.name);
+    if (entry.isDirectory()) yield* sourceFiles(full);
+    // Bigger files are bundles or data dumps, not something a person wrote.
+    else if (entry.isFile() && SOURCE.test(extname(entry.name)) && statSync(full).size < 500_000) yield full;
+  }
+}
 
 const commands = {
   lint(files, { json, loose, company, data, template }) {
@@ -51,6 +68,24 @@ const commands = {
       if (!ok || loose) for (const note of missing) console.log(`  missing    ${note}`);
     }
     if (results.some((r) => !r.ok)) process.exitCode = 1;
+  },
+  scan(paths, { json }) {
+    const results = [];
+    let files = 0;
+    for (const path of paths.length ? paths : ['.']) {
+      for (const file of sourceFiles(path)) {
+        files += 1;
+        for (const hit of scanText(readFileSync(file, 'utf8'), file)) results.push({ file, ...hit });
+      }
+    }
+    if (results.some((r) => r.lures.length)) process.exitCode = 1;
+    if (json) return console.log(JSON.stringify(results, null, 2));
+    for (const { file, line, text, lures } of results) {
+      console.log(`${file}:${line}\n  "${text.length > 110 ? `${text.slice(0, 110)}...` : text}"`);
+      for (const { type, match } of lures) console.log(`  ${type.padEnd(6)} ${oneLine(match)}`);
+      if (!lures.length) console.log('  Nothing to swap in view. Check whether a link is added elsewhere.');
+    }
+    console.log(`${results.length} possible erasure notice${results.length === 1 ? '' : 's'} in ${files} file${files === 1 ? '' : 's'}.`);
   },
   forge([file], { json }) {
     if (!file) throw new TypeError('forge needs a file');

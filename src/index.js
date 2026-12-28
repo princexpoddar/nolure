@@ -6,6 +6,7 @@ export { findLures };
 export { erasureDates, longDate, EARLIEST_ERASURE, RULE_8_STARTS } from './dates.js';
 export { draftNotice, isApproved, LANGUAGES } from './draft.js';
 export { forgeCopy } from './forge.js';
+export { scanText } from './scan.js';
 
 const ERASE = /eras|delet|remov|wipe|मिट|हटा|डिलीट|মুছে|அழிக்க|நீக்க/iu;
 const LOG_IN = /log\s?-?in|sign\s?-?in|लॉग\s?इन|लॉगिन|লগ\s?ইন|உள்நுழை/iu;
