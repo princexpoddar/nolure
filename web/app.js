@@ -34,13 +34,15 @@ function renderCheck(box, message) {
 
 function renderLint(box, message) {
   const { lures, missing } = lintNotice(message);
-  const { added, parts } = forgeCopy(message);
+  const { added, hidden, parts } = forgeCopy(message);
   const company = $('company').value.trim();
   const approved = Boolean(company) && isApproved(message, { company });
 
   box.className = approved ? 'good' : lures.length ? 'bad' : '';
   box.append(el('h2', !added ? 'Easy to fake' : approved ? 'Harder to fake' : lures.length ? 'Still asks for something risky' : 'Nothing obvious to swap out'));
-  box.append(el('p', added
+  box.append(el('p', hidden
+    ? "Nobody can see where the highlighted part goes. The scammer can point it somewhere else and the message looks exactly the same."
+    : added
     ? 'There was no link or number to swap, so the scammer had to add one. If your real notices never have links, that gives the fake away.'
     : "The scammer only had to change the highlighted part. Someone who doesn't know your exact address or number can't be sure which one is real."));
   box.append(copies(message, parts));

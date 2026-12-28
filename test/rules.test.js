@@ -109,3 +109,12 @@ test('a possible date, or a nudge to log in today, is not called too early', () 
     assert.deepEqual(checkMessage(text, '2026-12-29').warnings, [], text);
   }
 });
+test('a link hidden behind words is copied without a visible change', () => {
+  for (const text of ['Your data goes soon. Click here to keep it.', 'Scan the QR to keep your data.', 'अपना डेटा रखने के लिए यहां क्लिक करें।']) {
+    const { hidden, added, parts } = forgeCopy(text);
+    assert.deepEqual([hidden, added, parts.map((part) => part.text).join('')], [true, false, text]);
+    assert.equal(parts.filter((part) => part.changed).length, 1);
+  }
+  assert.equal(forgeCopy(draftNotice({ company: 'Acme', date: '2028-11-13' })).hidden, false);
+  assert.equal(forgeCopy('Click here: acme.example').hidden, false);
+});
