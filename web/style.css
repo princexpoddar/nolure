@@ -22,7 +22,7 @@ nav a { padding: 10px 0; }
 
 .tool { display: grid; grid-template-columns: 5fr 8fr; gap: 48px; align-items: start; }
 label { display: block; font-weight: 600; margin-bottom: 6px; }
-textarea, input { width: 100%; min-height: 48px; font: inherit; color: inherit; background: var(--card); border: 2px solid var(--ink); border-radius: 10px; padding: 10px 14px; }
+textarea, input, select { width: 100%; min-height: 48px; font: inherit; color: inherit; background: var(--card); border: 2px solid var(--ink); border-radius: 10px; padding: 10px 14px; }
 textarea { resize: vertical; display: block; }
 #company-field { margin-bottom: 18px; }
 button { font: inherit; color: inherit; cursor: pointer; }
@@ -31,6 +31,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .modes button[aria-pressed="true"] { background: var(--ink); color: #fff; }
 .row { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0; }
 .pill { min-height: 44px; border: 2px solid var(--ink); border-radius: 22px; padding: 6px 18px; background: none; font-weight: 600; }
+fieldset { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; border: 0; border-top: 2px solid var(--ink); margin: 24px 0 18px; padding: 4px 0 0; }
+legend { font-weight: 600; padding: 0 12px 0 0; }
+fieldset label { font-weight: 400; }
+fieldset .pill { grid-column: 1 / -1; justify-self: start; }
 .pill:hover { background: var(--ink); color: #fff; }
 
 #result h2 { color: var(--tone, var(--ink)); }
