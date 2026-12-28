@@ -1,4 +1,4 @@
-import { checkMessage, draftNotice, EARLIEST_ERASURE, erasureDates, forgeCopy, isApproved, lintNotice, longDate } from '../src/index.js';
+import { checkMessage, draftNotice, EARLIEST_ERASURE, erasureDates, forgeCopy, isApproved, lintNotice, longDate, RULE_8_STARTS } from '../src/index.js';
 
 const $ = (id) => document.getElementById(id);
 const NAMES = { link: 'Link', phone: 'Phone number', email: 'Email address', handle: 'Social or chat account', payment: 'Payment', code: 'Code', credential: 'Asks for a secret', reply: 'Asks for a reply', install: 'File or app install', qr: 'QR code' };
@@ -17,7 +17,9 @@ function lureList(lures, detail) {
 
 function copies(message, parts) {
   const fake = el('p', '', ...parts.map(({ text, changed }) => (changed ? el('mark', text) : text)));
-  const box = el('div', '', el('div', '', el('h3', 'Yours'), el('p', message.trim())), el('div', '', el('h3', "The scammer's"), fake));
+  const theirs = el('div', '', el('h3', "The scammer's"), fake);
+  theirs.className = 'theirs';
+  const box = el('div', '', el('div', '', el('h3', 'Yours'), el('p', message.trim())), theirs);
   box.className = 'copies';
   return box;
 }
@@ -60,12 +62,34 @@ function render() {
   if (message.trim()) (mode === 'check' ? renderCheck : renderLint)(box, message);
 }
 
+// To scale, from the day Rule 8 starts to three months after the later erasure date.
+function drawTimeline(early, late) {
+  const day = (date) => new Date(date) / 864e5;
+  const short = (date) => longDate(date).replace(/^\d+ /, '').replace(/^(\p{L}{3})\p{L}*/u, '$1');
+  const start = day(RULE_8_STARTS);
+  const end = day(late) + 90;
+  const part = (from, to, name, text) => {
+    const node = el('div', text);
+    node.className = name;
+    node.style.left = `${((from - start) / (end - start)) * 100}%`;
+    node.style.width = `${((to - from) / (end - start)) * 100}%`;
+    return node;
+  };
+  $('timeline').replaceChildren(
+    part(start, day(early), 'no', `Can't be due before ${short(early)}`),
+    ...(early === late ? [] : [part(day(early), day(late), 'maybe', `Unclear until ${short(late)}`)]),
+    part(day(late), end, 'yes', ''),
+  );
+}
+
 function renderDates() {
   const box = $('date-result');
   box.replaceChildren();
+  $('timeline').replaceChildren();
   if (!$('last-active').value) return;
   const rows = erasureDates($('last-active').value);
   const same = rows[0].erase === rows[1].erase;
+  drawTimeline(rows[0].erase, rows[1].erase);
   for (const row of same ? rows.slice(0, 1) : rows) {
     box.append(el('p', '', el('strong', longDate(row.erase)), `, with notice sent before ${longDate(row.noticeBefore)}${same ? '' : `, ${row.label}`}.`));
   }
