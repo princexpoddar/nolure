@@ -112,6 +112,8 @@ I fixed what I could after each round, so `npm run bench` now shows 159 of 180 a
 
 The gate rejects all 360, harmless ones included, because it only accepts wording you've already approved.
 
+It's fast enough to check every notice before sending: over 1,000 a second on my laptop. `npm test` also throws 2,000 junk messages at it and changes an approved notice one character at a time, and none of them gets approved.
+
 ## How good is the scan?
 
 It's for finding places to look, not for clearing a project. I had the source files for 13 of the 19 notices, and `scan` finds the notice in all 13. Five of those have a login link, and it shows the link in four. The fifth is added in another file.
