@@ -32,7 +32,7 @@ test('drafts are approved, complete and free of lures', () => {
 test('draft refuses early dates, unknown languages and names that are links', () => {
   assert.throws(() => draft({ date: '2027-06-01' }), RangeError);
   assert.throws(() => draft({ lang: 'toString' }), RangeError);
-  assert.throws(() => draft({ company: 'Acme.in' }), /link/);
+  assert.throws(() => draft({ company: 'Acme.in' }), /web address/);
 });
 
 // Ways past the first version of the gate, then a few near misses.

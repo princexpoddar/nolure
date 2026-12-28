@@ -1,8 +1,10 @@
 #!/usr/bin/env node
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { extname, join } from 'node:path';
+import { createInterface } from 'node:readline';
 import { parseArgs } from 'node:util';
 import { checkMessage, draftNotice, erasureDates, forgeCopy, isApproved, lintNotice, scanText } from './src/index.js';
+import { serve } from './src/mcp.js';
 
 const HELP = `nolure: check a data-erasure notice for anything a scammer could swap out
 
@@ -21,6 +23,8 @@ const HELP = `nolure: check a data-erasure notice for anything a scammer could s
         check a message you received
   nolure dates <last-active YYYY-MM-DD>
         when the 3-year clock runs out
+  nolure mcp --company X [--data "..."]
+        let an AI assistant use these checks (Model Context Protocol, over stdio)
 
   --github mark each problem on its line in a pull request (lint only)
   --json   machine-readable output. "-" reads from stdin
@@ -127,6 +131,10 @@ const commands = {
   draft(_, { company, date, lang, data }) {
     console.log(draftNotice({ company, date, lang, data }));
   },
+  mcp(_, { company, data }) {
+    if (!company) throw new TypeError('mcp needs --company');
+    return serve(createInterface({ input: process.stdin }), process.stdout, { company, data });
+  },
 };
 
 try {
@@ -139,7 +147,7 @@ try {
   });
   if (values.help || !command) console.log(HELP);
   else if (!Object.hasOwn(commands, command)) throw new TypeError(`Unknown command: ${command}`);
-  else commands[command](rest, values);
+  else await commands[command](rest, values);
 } catch (error) {
   console.error(`nolure: ${error.message}`);
   process.exitCode = 2;
