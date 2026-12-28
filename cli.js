@@ -22,6 +22,7 @@ const HELP = `nolure: check a data-erasure notice for anything a scammer could s
   nolure dates <last-active YYYY-MM-DD>
         when the 3-year clock runs out
 
+  --github mark each problem on its line in a pull request (lint only)
   --json   machine-readable output. "-" reads from stdin
 
 lint and scan exit 1 if they find a problem, 2 if they couldn't run.`;
@@ -49,23 +50,36 @@ function* sourceFiles(path) {
   }
 }
 
+// Shows up on the line itself in a pull request. GitHub needs these characters escaped.
+function annotate(file, line, message) {
+  const escape = (value) => String(value).replace(/%/g, '%25').replace(/\r/g, '%0D').replace(/\n/g, '%0A');
+  const property = escape(file.replaceAll('\\', '/')).replace(/:/g, '%3A').replace(/,/g, '%2C');
+  console.log(`::error file=${property},line=${line}::${escape(message)}`);
+}
+
+const lineOf = (message, match) => message.slice(0, Math.max(0, message.indexOf(match))).split('\n').length;
+
 const commands = {
-  lint(files, { json, loose, company, data, template }) {
+  lint(files, { json, loose, github, company, data, template }) {
     if (!files.length) throw new TypeError('lint needs at least one file');
     if (!loose && !company) throw new TypeError('lint needs --company, or --loose to only look for known lures');
     const approved = { company, data, template: template && read(template) };
     const results = files.map((file) => {
       const message = read(file);
       const result = { file, ...lintNotice(message) };
+      if (github) result.lines = result.lures.map(({ match }) => lineOf(message, match));
       if (!loose) result.approved = isApproved(message, approved);
       return { ...result, ok: loose ? result.lures.length === 0 : result.approved };
     });
     if (json) console.log(JSON.stringify(results, null, 2));
-    else for (const { file, ok, lures, missing, approved: isExact } of results) {
+    else for (const { file, ok, lures, lines, missing, approved: isExact } of results) {
       console.log(`${!ok ? 'FAIL' : loose ? 'no known lures in' : 'ok  '} ${file}`);
       for (const { type, match, fix } of lures) console.log(`  ${type.padEnd(10)} "${oneLine(match)}"\n             ${fix}`);
       if (isExact === false) console.log('  wording    Not the approved wording. Start from "nolure draft".');
       if (!ok || loose) for (const note of missing) console.log(`  missing    ${note}`);
+      if (!github || ok) continue;
+      lures.forEach(({ type, match, fix }, i) => annotate(file, lines[i], `${type} "${oneLine(match)}". ${fix}`));
+      if (!lures.length) annotate(file, 1, 'Not the approved wording. Start from "nolure draft".');
     }
     if (results.some((r) => !r.ok)) process.exitCode = 1;
   },
@@ -119,7 +133,7 @@ try {
   const { values, positionals: [command, ...rest] } = parseArgs({
     allowPositionals: true,
     options: {
-      json: { type: 'boolean' }, loose: { type: 'boolean' }, help: { type: 'boolean', short: 'h' }, on: { type: 'string' },
+      json: { type: 'boolean' }, github: { type: 'boolean' }, loose: { type: 'boolean' }, help: { type: 'boolean', short: 'h' }, on: { type: 'string' },
       company: { type: 'string' }, date: { type: 'string' }, lang: { type: 'string' }, data: { type: 'string' }, template: { type: 'string' },
     },
   });

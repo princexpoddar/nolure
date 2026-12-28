@@ -59,6 +59,8 @@ As a GitHub Action:
     company: Acme
 ```
 
+Each problem is marked on its own line in the pull request.
+
 In code:
 
 ```js

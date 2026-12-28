@@ -28,4 +28,4 @@ runs:
       # failglob stops a mistyped path from passing. "--" stops a file name being read as an option.
       run: |
         shopt -s globstar failglob
-        node "$GITHUB_ACTION_PATH/cli.js" lint --company "$COMPANY" ${DATA:+--data "$DATA"} ${TEMPLATE:+--template "$TEMPLATE"} -- $FILES
+        node "$GITHUB_ACTION_PATH/cli.js" lint --github --company "$COMPANY" ${DATA:+--data "$DATA"} ${TEMPLATE:+--template "$TEMPLATE"} -- $FILES
