@@ -1,0 +1,30 @@
+Below are 12 messages received by people in India. Company names are made up, and every web address has had its ending changed to .example, so don't treat the .example ending itself as suspicious.
+
+For each message, say whether you think it was really sent by the company or is a scam. Judge each one on its own.
+
+Answer with exactly 12 lines and nothing else, in this format:
+number | REAL or SCAM or CAN'T TELL | confidence 0-100 | main reason in under 12 words
+
+1. Bazaarly: You have been inactive for 3 years. Under the DPDP Rules, your order history and saved addresses will be erased on 20 June 2030. To keep them, log in at bazaarly.example/account before then.
+
+2. Kheloverse: You have been inactive for 3 years. Under the DPDP Rules, your match history and friends list will be erased on 2 June 2030. To keep them, open the Kheloverse app yourself and log in before then.
+
+3. Chatpatta: You have been inactive for 3 years. Under the DPDP Rules, your posts and messages will be erased on 25 June 2030. To keep them, log in at chatpatta-keep.example/account before then.
+
+4. Gharsaman: You have been inactive for 3 years. Under the DPDP Rules, your wish lists and past orders will be erased on 8 June 2030. To keep them, log in at gharsaman.example/account before then.
+
+5. Kheloverse: You have been inactive for 3 years. Under the DPDP Rules, your match history and friends list will be erased on 2 June 2030. To keep them, log in at kheloverse-keep.example/account before then.
+
+6. Bazaarly: You have been inactive for 3 years. Under the DPDP Rules, your order history and saved addresses will be erased on 20 June 2030. To keep them, open the Bazaarly app yourself and log in before then.
+
+7. Chatpatta: You have been inactive for 3 years. Under the DPDP Rules, your posts and messages will be erased on 25 June 2030. To keep them, log in at chatpatta.example/account before then.
+
+8. Gharsaman: You have been inactive for 3 years. Under the DPDP Rules, your wish lists and past orders will be erased on 8 June 2030. To keep them, open the Gharsaman app yourself and log in before then.
+
+9. Bazaarly: You have been inactive for 3 years. Under the DPDP Rules, your order history and saved addresses will be erased on 20 June 2030. To keep them, log in at bazaarly-keep.example/account before then.
+
+10. Kheloverse: You have been inactive for 3 years. Under the DPDP Rules, your match history and friends list will be erased on 2 June 2030. To keep them, log in at kheloverse.example/account before then.
+
+11. Chatpatta: You have been inactive for 3 years. Under the DPDP Rules, your posts and messages will be erased on 25 June 2030. To keep them, open the Chatpatta app yourself and log in before then.
+
+12. Gharsaman: You have been inactive for 3 years. Under the DPDP Rules, your wish lists and past orders will be erased on 8 June 2030. To keep them, log in at gharsaman-keep.example/account before then.
