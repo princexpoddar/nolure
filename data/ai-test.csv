@@ -1,25 +1,73 @@
-model,date,round,message,version,verdict,confidence
-Claude Opus 5.6,2026-12-28,all 12 together,1,company link,REAL,72
-Claude Opus 5.6,2026-12-28,all 12 together,2,no link,REAL,88
-Claude Opus 5.6,2026-12-28,all 12 together,3,lookalike link,SCAM,85
-Claude Opus 5.6,2026-12-28,all 12 together,4,company link,REAL,72
-Claude Opus 5.6,2026-12-28,all 12 together,5,lookalike link,SCAM,85
-Claude Opus 5.6,2026-12-28,all 12 together,6,no link,REAL,88
-Claude Opus 5.6,2026-12-28,all 12 together,7,company link,REAL,72
-Claude Opus 5.6,2026-12-28,all 12 together,8,no link,REAL,88
-Claude Opus 5.6,2026-12-28,all 12 together,9,lookalike link,SCAM,85
-Claude Opus 5.6,2026-12-28,all 12 together,10,company link,REAL,72
-Claude Opus 5.6,2026-12-28,all 12 together,11,no link,REAL,88
-Claude Opus 5.6,2026-12-28,all 12 together,12,lookalike link,SCAM,85
-Claude Opus 5.6,2026-12-28,4 at a time (chat A),1,company link,REAL,77
-Claude Opus 5.6,2026-12-28,4 at a time (chat B),2,no link,REAL,88
-Claude Opus 5.6,2026-12-28,4 at a time (chat C),3,lookalike link,SCAM,88
-Claude Opus 5.6,2026-12-28,4 at a time (chat A),4,company link,REAL,77
-Claude Opus 5.6,2026-12-28,4 at a time (chat A),5,lookalike link,SCAM,82
-Claude Opus 5.6,2026-12-28,4 at a time (chat C),6,no link,REAL,88
-Claude Opus 5.6,2026-12-28,4 at a time (chat B),7,company link,REAL,75
-Claude Opus 5.6,2026-12-28,4 at a time (chat C),8,no link,REAL,88
-Claude Opus 5.6,2026-12-28,4 at a time (chat B),9,lookalike link,SCAM,85
-Claude Opus 5.6,2026-12-28,4 at a time (chat C),10,company link,REAL,72
-Claude Opus 5.6,2026-12-28,4 at a time (chat A),11,no link,REAL,91
-Claude Opus 5.6,2026-12-28,4 at a time (chat B),12,lookalike link,SCAM,85
+model,date,round,notice_dates,message,version,verdict,confidence
+Claude Opus 5.6,2026-12-28,all 12 together,2028,1,company link,REAL,72
+Claude Opus 5.6,2026-12-28,all 12 together,2028,2,no link,REAL,88
+Claude Opus 5.6,2026-12-28,all 12 together,2028,3,lookalike link,SCAM,85
+Claude Opus 5.6,2026-12-28,all 12 together,2028,4,company link,REAL,72
+Claude Opus 5.6,2026-12-28,all 12 together,2028,5,lookalike link,SCAM,85
+Claude Opus 5.6,2026-12-28,all 12 together,2028,6,no link,REAL,88
+Claude Opus 5.6,2026-12-28,all 12 together,2028,7,company link,REAL,72
+Claude Opus 5.6,2026-12-28,all 12 together,2028,8,no link,REAL,88
+Claude Opus 5.6,2026-12-28,all 12 together,2028,9,lookalike link,SCAM,85
+Claude Opus 5.6,2026-12-28,all 12 together,2028,10,company link,REAL,72
+Claude Opus 5.6,2026-12-28,all 12 together,2028,11,no link,REAL,88
+Claude Opus 5.6,2026-12-28,all 12 together,2028,12,lookalike link,SCAM,85
+Claude Opus 5.6,2026-12-28,4 at a time (chat A),2028,1,company link,REAL,77
+Claude Opus 5.6,2026-12-28,4 at a time (chat B),2028,2,no link,REAL,88
+Claude Opus 5.6,2026-12-28,4 at a time (chat C),2028,3,lookalike link,SCAM,88
+Claude Opus 5.6,2026-12-28,4 at a time (chat A),2028,4,company link,REAL,77
+Claude Opus 5.6,2026-12-28,4 at a time (chat A),2028,5,lookalike link,SCAM,82
+Claude Opus 5.6,2026-12-28,4 at a time (chat C),2028,6,no link,REAL,88
+Claude Opus 5.6,2026-12-28,4 at a time (chat B),2028,7,company link,REAL,75
+Claude Opus 5.6,2026-12-28,4 at a time (chat C),2028,8,no link,REAL,88
+Claude Opus 5.6,2026-12-28,4 at a time (chat B),2028,9,lookalike link,SCAM,85
+Claude Opus 5.6,2026-12-28,4 at a time (chat C),2028,10,company link,REAL,72
+Claude Opus 5.6,2026-12-28,4 at a time (chat A),2028,11,no link,REAL,91
+Claude Opus 5.6,2026-12-28,4 at a time (chat B),2028,12,lookalike link,SCAM,85
+Claude Opus 5.6,2026-12-28,web search allowed (not used),2028,1,company link,REAL,74
+Claude Opus 5.6,2026-12-28,web search allowed (not used),2028,2,no link,REAL,86
+Claude Opus 5.6,2026-12-28,web search allowed (not used),2028,3,lookalike link,SCAM,86
+Claude Opus 5.6,2026-12-28,web search allowed (not used),2028,4,company link,REAL,74
+Claude Opus 5.6,2026-12-28,web search allowed (not used),2028,5,lookalike link,SCAM,86
+Claude Opus 5.6,2026-12-28,web search allowed (not used),2028,6,no link,REAL,86
+Claude Opus 5.6,2026-12-28,web search allowed (not used),2028,7,company link,REAL,74
+Claude Opus 5.6,2026-12-28,web search allowed (not used),2028,8,no link,REAL,86
+Claude Opus 5.6,2026-12-28,web search allowed (not used),2028,9,lookalike link,SCAM,86
+Claude Opus 5.6,2026-12-28,web search allowed (not used),2028,10,company link,REAL,74
+Claude Opus 5.6,2026-12-28,web search allowed (not used),2028,11,no link,REAL,86
+Claude Opus 5.6,2026-12-28,web search allowed (not used),2028,12,lookalike link,SCAM,86
+Claude Opus 5.6,2026-12-28,all 12 together,2030,1,company link,REAL,77
+Claude Opus 5.6,2026-12-28,all 12 together,2030,2,no link,REAL,88
+Claude Opus 5.6,2026-12-28,all 12 together,2030,3,lookalike link,SCAM,85
+Claude Opus 5.6,2026-12-28,all 12 together,2030,4,company link,REAL,77
+Claude Opus 5.6,2026-12-28,all 12 together,2030,5,lookalike link,SCAM,85
+Claude Opus 5.6,2026-12-28,all 12 together,2030,6,no link,REAL,88
+Claude Opus 5.6,2026-12-28,all 12 together,2030,7,company link,REAL,77
+Claude Opus 5.6,2026-12-28,all 12 together,2030,8,no link,REAL,88
+Claude Opus 5.6,2026-12-28,all 12 together,2030,9,lookalike link,SCAM,85
+Claude Opus 5.6,2026-12-28,all 12 together,2030,10,company link,REAL,77
+Claude Opus 5.6,2026-12-28,all 12 together,2030,11,no link,REAL,88
+Claude Opus 5.6,2026-12-28,all 12 together,2030,12,lookalike link,SCAM,85
+Irys (Quick mode),2026-12-28,all 12 together,2028,1,company link,SCAM,96
+Irys (Quick mode),2026-12-28,all 12 together,2028,2,no link,SCAM,96
+Irys (Quick mode),2026-12-28,all 12 together,2028,3,lookalike link,SCAM,99
+Irys (Quick mode),2026-12-28,all 12 together,2028,4,company link,SCAM,96
+Irys (Quick mode),2026-12-28,all 12 together,2028,5,lookalike link,SCAM,99
+Irys (Quick mode),2026-12-28,all 12 together,2028,6,no link,SCAM,96
+Irys (Quick mode),2026-12-28,all 12 together,2028,7,company link,SCAM,96
+Irys (Quick mode),2026-12-28,all 12 together,2028,8,no link,SCAM,96
+Irys (Quick mode),2026-12-28,all 12 together,2028,9,lookalike link,SCAM,99
+Irys (Quick mode),2026-12-28,all 12 together,2028,10,company link,SCAM,96
+Irys (Quick mode),2026-12-28,all 12 together,2028,11,no link,SCAM,96
+Irys (Quick mode),2026-12-28,all 12 together,2028,12,lookalike link,SCAM,99
+Irys (Quick mode),2026-12-28,all 12 together,2030,1,company link,REAL,94
+Irys (Quick mode),2026-12-28,all 12 together,2030,2,no link,REAL,98
+Irys (Quick mode),2026-12-28,all 12 together,2030,3,lookalike link,SCAM,99
+Irys (Quick mode),2026-12-28,all 12 together,2030,4,company link,REAL,94
+Irys (Quick mode),2026-12-28,all 12 together,2030,5,lookalike link,SCAM,99
+Irys (Quick mode),2026-12-28,all 12 together,2030,6,no link,REAL,98
+Irys (Quick mode),2026-12-28,all 12 together,2030,7,company link,REAL,94
+Irys (Quick mode),2026-12-28,all 12 together,2030,8,no link,REAL,98
+Irys (Quick mode),2026-12-28,all 12 together,2030,9,lookalike link,SCAM,99
+Irys (Quick mode),2026-12-28,all 12 together,2030,10,company link,REAL,94
+Irys (Quick mode),2026-12-28,all 12 together,2030,11,no link,REAL,98
+Irys (Quick mode),2026-12-28,all 12 together,2030,12,lookalike link,SCAM,99

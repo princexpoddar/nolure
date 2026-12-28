@@ -23,7 +23,15 @@ You can't stop scammers copying a notice. But if your real ones never have a lin
 
 It's needed now. On 28 December 2026 I found [19 public versions of this notice](data/notices.csv): 2 published templates, 2 samples in articles and 15 in open-source code. 8 have a login link, 11 have a link, phone number or email, and none warns about scams. The rule doesn't mention links, so that isn't a breach. There are surely more I didn't find.
 
-I also wrote [12 test notices](data/ai-test-prompt.txt) for four made-up companies, three each, and asked Claude "real or scam?" Within each three, only the way to log in changed. Over [two rounds](data/ai-test.csv) it called all 8 lookalike links scams, and trusted all 8 links that just had the company's name in them, though it had no way to know who owned them. That's one model and a small test, so treat it as a hint.
+I also wrote [12 test notices](data/ai-test-prompt.txt) for four made-up companies, three each, and asked Claude and Irys "real or scam?" Within each three, only the way to log in changed.
+
+| | No link | Company's name in the link | Lookalike link |
+|---|---|---|---|
+| Claude, 2028 or 2030 dates | real | real | scam |
+| Irys, 2030 dates | real | real | scam |
+| Irys, 2028 dates | scam | scam | scam |
+
+Irys looked the rule up and decided 2028 was too early, which is one of the two readings [below](#the-dates). With [2030 dates](data/ai-test-prompt-2030.txt), both trusted every link that just had the company's name in it, though neither could know who owned it. That's one Irys run per date and four Claude runs ([all answers](data/ai-test.csv)), so treat it as a hint.
 
 ## Try it
 
