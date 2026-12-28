@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { LANGUAGES } from '../src/index.js';
 
 test("the page's scripts parse", () => {
-  for (const name of ['app', 'notices']) {
+  for (const name of ['app', 'notices', 'quiz']) {
     const { status, stderr } = spawnSync(process.execPath, ['--check', fileURLToPath(new URL(`../web/${name}.js`, import.meta.url))], { encoding: 'utf8' });
     assert.equal(status, 0, stderr);
   }
