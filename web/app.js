@@ -101,7 +101,7 @@ function setMode(next) {
   $('mode-check').setAttribute('aria-pressed', String(mode === 'check'));
   $('mode-lint').setAttribute('aria-pressed', String(mode === 'lint'));
   $('message-label').textContent = mode === 'check' ? 'The message' : 'Your notice';
-  $('dates').hidden = $('company-field').hidden = mode === 'check';
+  for (const id of ['dates', 'company-field', 'draft-field']) $(id).hidden = mode === 'check';
   render();
 }
 
@@ -119,13 +119,24 @@ $('last-active').addEventListener('input', renderDates);
 $('example').addEventListener('click', () => { $('message').value = linkedExample(); render(); });
 $('draft').addEventListener('click', () => {
   try {
-    $('message').value = draftNotice({ company: $('company').value.trim() || 'ShopKaro', date: EARLIEST_ERASURE });
+    $('message').value = draftNotice({ company: $('company').value.trim() || 'ShopKaro', date: $('erase-on').value || EARLIEST_ERASURE, lang: $('lang').value });
     render();
   } catch (error) {
     $('result').className = 'bad';
-    $('result').replaceChildren(el('p', error.message));
+    $('result').replaceChildren(el('h2', "Can't write that one"), el('p', `${error.message}.`));
   }
 });
+$('copy').addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText($('message').value);
+    $('copy').textContent = 'Copied';
+  } catch {
+    $('message').select();
+    $('copy').textContent = 'Press Ctrl+C';
+  }
+  setTimeout(() => { $('copy').textContent = 'Copy'; }, 2000);
+});
+$('erase-on').min = $('erase-on').value = EARLIEST_ERASURE;
 $('message').value = linkedExample();
 render();
 renderDates();
