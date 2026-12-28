@@ -43,6 +43,7 @@ node cli.js draft --company Acme --date 2028-11-13 --lang hi     # safe wording,
 node cli.js lint --company Acme notice.txt                       # pass only that wording
 node cli.js lint --loose notice.txt                              # only look for known lures
 node cli.js forge notice.txt                                     # see a scammer's version of it
+node cli.js scan path/to/code                                    # find these notices in a codebase
 node cli.js check message.txt                                    # check a message you received
 node cli.js dates 2024-03-01                                     # when the 3-year clock runs out
 ```
@@ -90,6 +91,12 @@ Not good enough to rely on, which is why the gate doesn't.
 I fixed what I could after each round, so `npm run bench` now shows 159 of 180 and 172 of 180. Those messages have been seen, so expect new ones to score more like set 3.
 
 The gate passes none of the 360, harmless ones included, because none is the approved wording.
+
+## How good is the scan?
+
+It's for finding places to look, not for clearing a project. I had the source files for 13 of the 19 notices, and `scan` finds the notice in all 13. Five of those have a login link, and it shows the link in four. The fifth is added in another file.
+
+I tuned it on those files, so expect it to miss some in yours. It also flagged 65 of about 3,570 other files, mostly privacy policies and other account-deletion emails.
 
 ## The dates
 
