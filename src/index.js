@@ -22,9 +22,16 @@ export function lintNotice(message) {
   return { lures: findLures(message), missing };
 }
 
+const COUNTS = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, ten: 10 };
+const COUNT_WORDS = /\b(?:one|two|three|four|five|six|seven|ten)(?=\s+(?:hours?|days?)\b)/gi;
+
 /** The erasure date a message claims, if it gives one. "In 48 hours" counts from the day it arrived. */
 function claimedErasure(text, receivedOn) {
-  const relative = text.match(/(?<=\b(?:in|within|after|next|only|just)\s+)(\d{1,3})\s*(hours?|hrs?|days?)\b/i)
+  const soon = text.match(/\b(?:eras|delet|remov|wip)\w*(?:(?!\b(?:log|sign|open|tap)\b)[^.!?\n]){0,30}?\b(today|tonight|tomorrow)\b/i)?.[1]
+    ?? text.match(/(?<!\p{L})(आज|कल)(?![\p{L}\p{M}])[^.!?।\n]{0,20}(?:मिट|हटा|डिलीट)/u)?.[1];
+  if (soon) return shiftDate(receivedOn, { days: /tomorrow|कल/iu.test(soon) ? 1 : 0 });
+  const relative = text.replace(COUNT_WORDS, (word) => COUNTS[word.toLowerCase()])
+    .match(/(?<=\b(?:in|within|after|next|only|just)\s+)(\d{1,3})\s*(hours?|hrs?|days?)\b/i)
     ?? text.match(/(?<!\d)(\d{1,3})\s*(घंट\S+|दिन\S*)\s+(?:में|बाद|के\s)/u);
   if (relative) {
     const days = /^h|घं/iu.test(relative[2]) ? Math.ceil(relative[1] / 24) : Number(relative[1]);
