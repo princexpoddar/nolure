@@ -42,6 +42,7 @@ npm run web                                                      # the web page,
 node cli.js draft --company Acme --date 2028-11-13 --lang hi     # safe wording, en or hi
 node cli.js lint --company Acme notice.txt                       # pass only that wording
 node cli.js lint --loose notice.txt                              # only look for known lures
+node cli.js forge notice.txt                                     # see a scammer's version of it
 node cli.js check message.txt                                    # check a message you received
 node cli.js dates 2024-03-01                                     # when the 3-year clock runs out
 ```
