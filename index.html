@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="description" content="Check a data-deletion message, or write one that stays harmless when scammers copy it.">
 <title>nolure</title>
 <link rel="stylesheet" href="web/style.css">
@@ -49,6 +49,14 @@
     <div id="result" aria-live="polite"></div>
   </section>
 
+  <section class="band yellow" id="notices">
+    <h2>8 of the 19 notices I found have a login link</h2>
+    <p>Two published templates, two samples in articles and 15 in open-source code. None warns about scams. The rule doesn't mention links, so that isn't a breach, just easy to copy. Pick one to see what's in it.</p>
+    <div id="tiles" role="group" aria-label="The 19 notices"></div>
+    <div id="notice-detail" aria-live="polite"></div>
+    <p class="key">Red line: has a login link. <a href="https://github.com/princexpoddar/nolure/blob/main/data/notices.csv">All 19 as a table</a></p>
+  </section>
+
   <section class="band black" id="dates">
     <h2>When can the 3-year rule first apply?</h2>
     <p>The rule starts in May 2027, but 3 inactive years have to pass first. Until then, "48 hours left" can't be this rule. Apps can still delete accounts earlier under their own policies.</p>
@@ -71,5 +79,6 @@ npx github:princexpoddar/nolure lint --company ShopKaro notice.txt</code></pre>
   <p>Based on Rule 8 and the Third Schedule of the DPDP Rules, 2025. Not legal advice. It can miss things: opening the app yourself is always the safe move.</p>
 </footer>
 <script type="module" src="web/app.js"></script>
+<script type="module" src="web/notices.js"></script>
 </body>
 </html>
