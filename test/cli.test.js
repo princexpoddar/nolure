@@ -43,3 +43,11 @@ test('forge marks what a scammer would change', () => {
   assert.doesNotMatch(run(['forge', '-'], 'hi\n::error::injected').stdout, /^::/m);
   assert.equal(run(['forge']).status, 2);
 });
+test('--github marks each problem on its line, and nothing in a notice can add its own', () => {
+  const { stdout } = run(['lint', '--github', '--company', 'Acme', '-'], 'Your data will be erased.\n\nLog in at acme.example\nor call 98765 43210, 100% free');
+  assert.match(stdout, /^::error file=-,line=3::link "acme\.example"\./m);
+  assert.match(stdout, /^::error file=-,line=4::phone "98765 43210"\./m);
+  assert.equal(run(['lint', '--github', '--company', 'Acme', '-'], 'www.\n::error::injected').stdout.match(/^::/gm).length, 1);
+  assert.match(run(['lint', '--github', '--company', 'Acme', '-'], 'Hello there').stdout, /^::error file=-,line=1::Not the approved wording/m);
+  assert.doesNotMatch(run(['lint', '--github', '--company', 'Acme', '-'], good).stdout, /^::/m);
+});
