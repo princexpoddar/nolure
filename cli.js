@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import { readFileSync } from 'node:fs';
 import { parseArgs } from 'node:util';
-import { checkMessage, draftNotice, erasureDates, isApproved, lintNotice } from './src/index.js';
+import { checkMessage, draftNotice, erasureDates, forgeCopy, isApproved, lintNotice } from './src/index.js';
 
 const HELP = `nolure: check a data-erasure notice for anything a scammer could swap out
 
@@ -12,6 +12,8 @@ const HELP = `nolure: check a data-erasure notice for anything a scammer could s
         with {date} and, if you like, {company} and {data}
   nolure lint --loose <file...>
         only look for known lures. Handy while drafting, not safe as a gate
+  nolure forge <file>
+        show a scammer's version, with [[ ]] around what they changed
   nolure check <file> [--on YYYY-MM-DD]
         check a message you received
   nolure dates <last-active YYYY-MM-DD>
@@ -49,6 +51,15 @@ const commands = {
       if (!ok || loose) for (const note of missing) console.log(`  missing    ${note}`);
     }
     if (results.some((r) => !r.ok)) process.exitCode = 1;
+  },
+  forge([file], { json }) {
+    if (!file) throw new TypeError('forge needs a file');
+    const result = forgeCopy(read(file).trim());
+    if (json) return console.log(JSON.stringify(result, null, 2));
+    console.log(result.parts.map(({ text, changed }) => (changed ? text.replace(/^(\s*)([\s\S]*)$/, '$1[[$2]]') : text)).join('').trim().replace(/^::/gm, ' ::'));
+    console.log(result.hidden ? "\nNobody can see where that part goes, so the scammer's copy can look exactly the same."
+      : result.added ? '\nThere was nothing to swap, so the scammer had to add a link.'
+        : '\nThe scammer only had to change the marked part.');
   },
   check([file], { json, on }) {
     if (!file) throw new TypeError('check needs a file');

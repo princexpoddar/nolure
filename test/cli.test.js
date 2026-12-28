@@ -36,3 +36,10 @@ test('long input stays fast', () => {
   for (const text of ['a'.repeat(10000), 'a-'.repeat(5000), `ab at${'\n'.repeat(10000)}`]) run(['lint', '--loose', '-'], text);
   assert.ok(performance.now() - start < 3000);
 });
+test('forge marks what a scammer would change', () => {
+  assert.match(run(['forge', '-'], 'Log in at acme.example today').stdout, /Log in at \[\[acme-keep\.example\]\] today/);
+  assert.match(run(['forge', '-'], good).stdout, /\[\[Log in here: account-keep\.example\]\]\n\nThere was nothing to swap/);
+  assert.match(run(['forge', '-'], 'Click here to keep your data').stdout, /\[\[Click here\]\].*\n\nNobody can see/);
+  assert.doesNotMatch(run(['forge', '-'], 'hi\n::error::injected').stdout, /^::/m);
+  assert.equal(run(['forge']).status, 2);
+});
