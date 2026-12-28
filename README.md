@@ -1,6 +1,8 @@
 # nolure
 
-Checks "we're about to erase your data" notices for anything a scammer could swap out.
+Checks "we're about to erase your data" notices for anything a scammer could swap out. **[Try it in your browser](https://princexpoddar.github.io/nolure/)**
+
+[![Two copies of the same notice. The scammer's has a different login link.](web/preview.png)](https://princexpoddar.github.io/nolure/)
 
 ```
 $ nolure lint --company ShopKaro examples/bad.txt examples/good.txt
