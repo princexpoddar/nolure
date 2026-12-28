@@ -1,0 +1,17 @@
+name: Wording in another language
+description: Offer the approved notice in a language you speak well
+labels: [language]
+body:
+  - type: input
+    id: language
+    attributes:
+      label: Language
+    validations:
+      required: true
+  - type: textarea
+    id: wording
+    attributes:
+      label: Your wording
+      description: "Keep the gaps {company}, {data} and {date}. It should say what gets erased and when, the three ways to stop it, that there's no link, and never to share an OTP."
+    validations:
+      required: true
