@@ -54,7 +54,7 @@ for (const lang of Object.keys(LOCALES)) {
   }
 }
 
-/** Dates written like "13 November 2028", "13 Nov 2028" or "13-11-2028". */
+/** Dates written like "13 November 2028", "Nov 13th, 2028", "13-11-2028", "13/11/28" or "2028-11-13". */
 export function findDates(text) {
   const found = [];
   const add = (year, month, day) => {
@@ -64,10 +64,15 @@ export function findDates(text) {
       found.push(date);
     } catch { /* not a real date, such as 99-99-2028 */ }
   };
-  for (const [, day, name, year] of text.matchAll(/(?<!\d)(\d{1,2})(?:st|nd|rd|th)?\s+([\p{L}\p{M}]+),?\s+(\d{4})(?!\d)/gu)) {
+  for (const [, day, name, year] of text.matchAll(/(?<!\d)(\d{1,2})(?:st|nd|rd|th)?\s+(?:of\s+)?([\p{L}\p{M}]+),?\s+(\d{4})(?!\d)/gu)) {
     const month = MONTHS.get(name.toLowerCase());
     if (month) add(year, month, day);
   }
-  for (const [, day, month, year] of text.matchAll(/(?<!\d)(\d{1,2})[-/.](\d{1,2})[-/.](\d{4})(?!\d)/g)) add(year, month, day);
+  for (const [, name, day, year] of text.matchAll(/(?<![\p{L}\d])(\p{L}{3,9})\.?\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(\d{4})(?!\d)/gu)) {
+    const month = MONTHS.get(name.toLowerCase());
+    if (month) add(year, month, day);
+  }
+  for (const [, day, month, year] of text.matchAll(/(?<![\d/.-])(\d{1,2})[-/.](\d{1,2})[-/.](\d{4}|\d{2})(?![\d/-])/g)) add(year.padStart(4, '20'), month, day);
+  for (const [, year, month, day] of text.matchAll(/(?<![\d-])(\d{4})-(\d{1,2})-(\d{1,2})(?![\d-])/g)) add(year, month, day);
   return found;
 }

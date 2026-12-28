@@ -96,3 +96,16 @@ test('a forged copy of a safe notice has to add a link', () => {
   assert.equal(added, true);
   assert.equal(parts[0].text, good);
 });
+
+test('a deadline is caught however it is written', () => {
+  const early = ['on November 13, 2027', 'on Nov. 13th, 2027', 'on 13th of March 2027', 'on 2027-11-13', 'on 13/11/27', 'today', 'tomorrow', 'by midnight tonight', 'in two days', 'in 48 hours'];
+  for (const when of early) {
+    assert.equal(checkMessage(`Your data will be erased ${when}.`, '2026-12-29').warnings.length, 1, when);
+  }
+  assert.equal(checkMessage('आपका डेटा कल मिटा दिया जाएगा।', '2026-12-29').warnings.length, 1);
+});
+test('a possible date, or a nudge to log in today, is not called too early', () => {
+  for (const text of ['Your data will be erased on November 20, 2028.', 'Your data will be erased on 2028-11-20.', 'Your data will be erased on 20 November 2028. To stop it being erased, log in today.']) {
+    assert.deepEqual(checkMessage(text, '2026-12-29').warnings, [], text);
+  }
+});
