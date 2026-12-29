@@ -86,7 +86,8 @@ function renderDates() {
   const box = $('date-result');
   box.replaceChildren();
   $('timeline').replaceChildren();
-  if (!$('last-active').value) return;
+  // The browser lets people type years far outside what a date can hold.
+  if (!$('last-active').value || !$('last-active').validity.valid) return;
   const rows = erasureDates($('last-active').value);
   const same = rows[0].erase === rows[1].erase;
   drawTimeline(rows[0].erase, rows[1].erase);
