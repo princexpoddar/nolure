@@ -20,10 +20,11 @@ test("the AI tools' answers in the quiz match the results file", () => {
 });
 
 test('the result counts every link you called real, the lookalike too', () => {
-  assert.match(summarise(['real', 'real', 'real', 'real']).title, /3 of the 3/);
-  assert.match(summarise(['unsure', 'unsure', 'real', 'unsure']).title, /1 of the 3/);
-  assert.match(summarise(['unsure', 'real', 'scam', 'scam']).title, /didn't trust any/);
-  assert.match(summarise(['real', 'real', 'scam', 'real']).share, /I trusted 2 of 3 links.*Irys each trusted 2\./);
+  assert.match(summarise(['real', 'real', 'real', 'real']).lead, /to 3 of the 3/);
+  assert.match(summarise(['unsure', 'unsure', 'real', 'unsure']).lead, /to 1 of the 3/);
+  assert.match(summarise(['unsure', 'unsure', 'real', 'unsure']).title, /could have fooled/);
+  assert.match(summarise(['unsure', 'real', 'scam', 'scam']).title, /wouldn't have fooled/);
+  assert.match(summarise(['real', 'real', 'scam', 'unsure']).share, /I trusted 1 of the 3 .*Irys trusted 2\.\nMy answers: 1 real, 2 real, 3 scam, 4 can't tell\n/);
 });
 
 test('a shared result fits in one post', () => {

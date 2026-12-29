@@ -79,17 +79,19 @@ footer p { margin: 0; }
 .quiz h1 { margin-bottom: 14px; }
 .quiz h2:focus { outline: none; }
 .bubble { background: var(--card); border-radius: 24px 24px 24px 6px; padding: 22px 26px; font-size: 21px; max-width: 32em; overflow-wrap: anywhere; }
-.answers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; max-width: 672px; margin-top: 24px; }
+.ask { font-weight: 600; margin: 24px 0 0; }
+.answers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; max-width: 672px; margin-top: 12px; }
 .answer { min-height: 64px; border: 0; border-radius: 12px; font-size: 20px; font-weight: 700; color: #fff; background: var(--ink); }
 .answer.real, .tag.real { background: var(--real); }
 .answer.scam, .tag.scam { background: var(--fake); }
 .answer:hover { filter: brightness(1.15); }
 a.pill { display: inline-flex; align-items: center; text-decoration: none; }
-.answers-list { list-style: none; padding: 0; margin: 32px 0; display: grid; grid-template-columns: 1fr 1fr; gap: 32px 48px; }
+.quiz .row + h2 { margin-top: 48px; }
+.answers-list { list-style: none; padding: 0; margin: 28px 0 44px; display: grid; grid-template-columns: 1fr 1fr; gap: 32px 48px; }
 .answers-list h3 { font-size: 22px; margin-bottom: 4px; }
 .how { color: var(--soft); margin-bottom: 10px; overflow-wrap: anywhere; }
 .verdicts { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
 .tag { background: var(--ink); color: #fff; font-weight: 600; font-size: 15px; border-radius: 8px; padding: 4px 12px; }
-.rule { background: var(--yellow); border-radius: 18px; padding: 28px 30px; }
+.rule { background: var(--yellow); border-radius: 18px; padding: 28px 30px; margin: 28px 0; }
 .rule p:last-child { margin: 0; }
 @media (max-width: 720px) { .answers-list { grid-template-columns: 1fr; } .bubble { font-size: 19px; padding: 18px 20px; } }

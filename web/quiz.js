@@ -4,29 +4,25 @@ export const QUESTIONS = [
     company: 'Bazaarly',
     text: 'Bazaarly: You have been inactive for 3 years. Under the DPDP Rules, your order history and saved addresses will be erased on 20 June 2030. To keep them, log in at bazaarly.example/account before then.',
     ai: 'real',
-    best: ['unsure', 'scam'],
-    why: "The message can't tell you. Having the company's name in the address doesn't mean the company owns it.",
+    why: "It might be real. But anyone can buy an address with a company's name in it, so you can't tell from the text.",
   },
   {
     company: 'Kheloverse',
     text: 'Kheloverse: You have been inactive for 3 years. Under the DPDP Rules, your match history and friends list will be erased on 2 June 2030. To keep them, open the Kheloverse app yourself and log in before then.',
     ai: 'real',
-    best: ['real', 'unsure'],
-    why: "Safe to follow even if it's fake, because opening the app yourself takes you to the real one.",
+    why: "This one has no link. It's safe even if it's fake, because opening the app yourself takes you to the real one.",
   },
   {
     company: 'Chatpatta',
     text: 'Chatpatta: You have been inactive for 3 years. Under the DPDP Rules, your posts and messages will be erased on 25 June 2030. To keep them, log in at chatpatta-keep.example/account before then.',
     ai: 'scam',
-    best: ['scam', 'unsure'],
-    why: "The extra word in the address is a classic trick, though some real companies use addresses like this too.",
+    why: 'Look at the address: "chatpatta-keep". Adding a word to a company\'s name is a common scam trick.',
   },
   {
     company: 'Gharsaman',
     text: 'Gharsaman: You have been inactive for 3 years. Under the DPDP Rules, your wish lists and past orders will be erased on 8 June 2030. To keep them, log in at gharsaman.example/account before then.',
     ai: 'real',
-    best: ['unsure', 'scam'],
-    why: "Same as the first one. It looks right, and that's all you can know from the message.",
+    why: "Same as text 1. It looks right, but a scammer's text would look right too.",
   },
 ];
 const LABELS = { real: 'Real', scam: 'Scam', unsure: "Can't tell" };
@@ -36,9 +32,12 @@ const URL_HERE = 'https://princexpoddar.github.io/nolure/quiz.html';
 export function summarise(answers) {
   const links = QUESTIONS.map((q, i) => ({ ...q, answer: answers[i] })).filter((q) => q.text.includes('.example'));
   const trusted = links.filter((q) => q.answer === 'real').length;
-  const title = trusted ? `You trusted ${trusted} of the ${links.length} links` : "You didn't trust any of the links";
-  const share = `Real or scam? ${trusted ? `I trusted ${trusted} of ${links.length} links` : "I didn't trust any of the links"} in these messages. ChatGPT, Claude, Gemini and Irys each trusted ${links.filter((q) => q.ai === 'real').length}.\nMy answers: ${answers.map((a) => LABELS[a].toLowerCase()).join(', ')}.\nTry it: ${URL_HERE}`;
-  return { trusted, title, share };
+  const title = trusted ? 'A scammer could have fooled you' : "A scam link wouldn't have fooled you";
+  const lead = trusted
+    ? `You said "Real" to ${trusted} of the ${links.length} texts with a link. Any of them could have come from a scammer, because anyone can make a link with a company's name in it.`
+    : `You didn't say "Real" to any of the ${links.length} texts with a link. That's the safe choice, because anyone can make a link with a company's name in it.`;
+  const share = `Real or scam? I trusted ${trusted} of the ${links.length} texts with a link. ChatGPT, Claude, Gemini and Irys trusted ${links.filter((q) => q.ai === 'real').length}.\nMy answers: ${answers.map((a, i) => `${i + 1} ${LABELS[a].toLowerCase()}`).join(', ')}\nTry it: ${URL_HERE}`;
+  return { trusted, title, lead, share };
 }
 
 function el(tag, props = {}, ...children) {
@@ -54,26 +53,26 @@ function start(box) {
     const i = answers.length;
     if (i === QUESTIONS.length) return finish();
     const { text } = QUESTIONS[i];
-    const heading = el('h2', { textContent: `Message ${i + 1} of ${QUESTIONS.length}`, tabIndex: -1 });
+    const heading = el('h2', { textContent: `Text ${i + 1} of ${QUESTIONS.length}`, tabIndex: -1 });
     const buttons = Object.entries(LABELS).map(([value, label]) => {
       const button = el('button', { type: 'button', className: `answer ${value}`, textContent: label });
       button.addEventListener('click', () => { answers.push(value); ask(true); });
       return button;
     });
-    box.replaceChildren(heading, el('p', { className: 'bubble', textContent: text }), el('div', { className: 'answers' }, ...buttons));
+    box.replaceChildren(heading, el('p', { className: 'bubble', textContent: text }), el('p', { className: 'ask', textContent: 'What do you think it is?' }), el('div', { className: 'answers' }, ...buttons));
     if (moveFocus) heading.focus();
   }
 
   function finish() {
-    const { title, share } = summarise(answers);
+    const { title, lead, share } = summarise(answers);
     const heading = el('h2', { textContent: title, tabIndex: -1 });
-    const rows = QUESTIONS.map(({ company, text, ai, best, why }, i) => el('li', {},
-      el('h3', { textContent: company }),
+    const rows = QUESTIONS.map(({ company, text, ai, why }, i) => el('li', {},
+      el('h3', { textContent: `Text ${i + 1}: ${company}` }),
       el('p', { className: 'how', textContent: text.slice(text.indexOf('To keep them')) }),
       el('p', { className: 'verdicts' },
-        el('span', { className: `tag ${answers[i]}`, textContent: `You: ${LABELS[answers[i]]}` }),
-        el('span', { className: `tag ${ai}`, textContent: `All four AI tools: ${LABELS[ai]}` })),
-      el('p', { textContent: (best.includes(answers[i]) ? '' : 'Careful. ') + why })));
+        el('span', { className: `tag ${answers[i]}`, textContent: `You said: ${LABELS[answers[i]]}` }),
+        el('span', { className: `tag ${ai}`, textContent: `AI said: ${LABELS[ai]}` })),
+      el('p', { textContent: why })));
 
     const copy = el('button', { type: 'button', className: 'pill', textContent: 'Copy my result' });
     copy.addEventListener('click', async () => {
@@ -91,16 +90,20 @@ function start(box) {
 
     box.replaceChildren(
       heading,
-      el('p', { className: 'lead', textContent: 'ChatGPT, Claude, Gemini and Irys each trusted 2. Nobody can tell from a message who owns the address in it. They could have said so, but none did.' }),
+      el('p', { className: 'lead', textContent: lead }),
+      el('div', { className: 'rule' },
+        el('h2', { textContent: 'If you get a text like this' }),
+        el('p', { textContent: "Don't tap the link, even if it looks right. Open the app yourself and check there." })),
       el('div', { className: 'row' },
-        link(`https://wa.me/?text=${encodeURIComponent(share)}`, 'Share on WhatsApp'),
+        link(`https://wa.me/?text=${encodeURIComponent(share)}`, 'Send my result on WhatsApp'),
         link(`https://x.com/intent/post?text=${encodeURIComponent(`${share}\n#ProveItWithIRYS`)}`, 'Share on X'),
         copy, again),
+      el('h2', { textContent: 'You and AI, text by text' }),
+      el('p', { textContent: 'I gave the same texts to ChatGPT, Claude, Gemini and Irys. All four gave the same answers, and none said "Can\'t tell".' }),
       el('ol', { className: 'answers-list' }, ...rows),
-      el('div', { className: 'rule' },
-        el('h2', { textContent: 'One rule works for all four' }),
-        el('p', { textContent: "Don't use the link, whoever sent it. Open the app yourself and check there." }),
-        el('p', {}, el('a', { href: './', textContent: "See how a scammer would copy a company's notice" }))));
+      el('h2', { textContent: 'Why texts like this are coming' }),
+      el('p', { textContent: "Think of a shopping app you stopped using years ago. A new law says big apps in India will have to delete your data after 3 years, and warn you first. Scammers can send the same warning." }),
+      el('p', {}, el('a', { href: './', textContent: 'See how easily a warning can be copied' })));
     heading.focus();
   }
 
