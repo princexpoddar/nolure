@@ -50,7 +50,7 @@ node cli.js check message.txt                                    # check a messa
 node cli.js dates 2024-03-01                                     # when the 3-year clock runs out
 ```
 
-The web page shows your notice next to a scammer's version of it. It runs entirely in your browser, so what you paste is never sent anywhere.
+The web page shows your notice next to a scammer's version of it. There's also a [30-second quiz](https://princexpoddar.github.io/nolure/quiz.html) to see if you'd trust the links the AI tools trusted. Both run entirely in your browser, so what you paste or answer is never sent anywhere.
 
 As a GitHub Action:
 
