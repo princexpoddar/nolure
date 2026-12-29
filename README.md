@@ -1,6 +1,6 @@
 # nolure
 
-Checks "we're about to erase your data" notices for anything a scammer could swap out. **[Try it in your browser](https://princexpoddar.github.io/nolure/)**
+Big apps in India will soon have to warn you before erasing your data. nolure checks that the warning has no link, number or code a scammer could swap. **[Try it in your browser](https://princexpoddar.github.io/nolure/)**
 
 [![Two copies of the same notice. The scammer's has a different login link.](web/preview.png)](https://princexpoddar.github.io/nolure/)
 
@@ -23,9 +23,9 @@ That's the same pattern as [CERT-In's sample phishing mail](https://www.csk.gov.
 
 You can't stop scammers copying a notice. But if your real ones never have a link, number or code, a plain copy only sends people to your real app. The scammer has to add something, and that gives the fake away.
 
-It's needed now. On 28 December 2026 I found [19 public versions of this notice](data/notices.csv): 2 published templates, 2 samples in articles and 15 in open-source code. 8 have a login link, 11 have a link, phone number or email, and none warns about scams. The rule doesn't mention links, so that isn't a breach. There are surely more I didn't find.
+Teams are already writing these. On 28 December 2026 I found [19 public versions of this notice](data/notices.csv) from 17 sources: 2 published templates, 2 samples in articles and 15 in open-source code. 8 have a login link, 11 have a link, phone number or email, and none warns about scams. The rule doesn't mention links, so that isn't a breach. There are surely more I didn't find.
 
-I also wrote [12 test notices](data/ai-test-prompt.txt) for four made-up companies, three each, and asked ChatGPT, Claude, Gemini and Irys "real or scam?" Within each three, only the way to log in changed.
+I also wrote [12 test notices](data/ai-test-prompt.txt) for four made-up companies, three each, and asked ChatGPT, Claude, Gemini and Irys: real, scam or can't tell? Within each three, only the way to log in changed. **In 120 answers, none ever said "can't tell".**
 
 | | No link | Company's name in the link | Lookalike link |
 |---|---|---|---|
@@ -33,7 +33,13 @@ I also wrote [12 test notices](data/ai-test-prompt.txt) for four made-up compani
 | Irys, 2030 dates | real | real | scam |
 | Irys, 2028 dates | scam | scam | scam |
 
-Irys looked the rule up and decided 2028 was too early, which is one of the two readings [below](#the-dates). With [2030 dates](data/ai-test-prompt-2030.txt), all four trusted every link that just had the company's name in it, though none could know who owned it. That's one run per date on ChatGPT (free), Gemini and Irys, and four Claude runs ([all answers](data/ai-test.csv)), so treat it as a hint.
+Irys looked the rule up and decided 2028 was too early, which is one of the two readings [below](#the-dates). With [2030 dates](data/ai-test-prompt-2030.txt), all four trusted every link that just had the company's name in it, though none could know who owned it. That's one run per date on ChatGPT (free), Gemini and Irys, and four Claude runs ([all answers](data/ai-test.csv)). Most runs had all 12 messages in one chat, so the tools could compare them. Treat it as a hint.
+
+## How big is this?
+
+- **Who has to send it:** shopping and social apps with 2 crore or more registered users in India, and online gaming apps with 50 lakh or more ([Third Schedule](https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf)).
+- **Who could get it:** 29 to 30 crore people in India shopped online in 2025 ([Bain](https://www.bain.com/insights/how-india-shops-online-2026/)). If 1 in 10 of them has a single shopping account they've left for 3 years, that's about 3 crore notices. The 1 in 10 is my guess, because no app publishes this.
+- **What cyber fraud already costs:** people in India filed 24 lakh financial fraud complaints in 2025 and reported losing ₹22,495 crore ([Home Ministry](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2226441)). That's every kind of cyber fraud. I haven't found a case of this one yet, so there's still time to fix the wording.
 
 ## Try it
 
@@ -94,7 +100,7 @@ Not good enough to rely on, which is why the gate doesn't.
 
 I fixed what I could after each round, so `npm run bench` now shows 159 of 180 and 172 of 180. Those messages have been seen, so expect new ones to score more like set 3.
 
-The gate passes none of the 360, harmless ones included, because none is the approved wording.
+The gate rejects all 360, harmless ones included, because it only accepts wording you've already approved.
 
 ## How good is the scan?
 
