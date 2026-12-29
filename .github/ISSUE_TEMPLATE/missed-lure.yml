@@ -1,0 +1,17 @@
+name: It missed a lure
+description: A scam message, or a trick in one, that nolure didn't flag
+labels: [missed lure]
+body:
+  - type: textarea
+    id: message
+    attributes:
+      label: The message
+      description: Change any real link, phone number, name or account number first. This will be public.
+    validations:
+      required: true
+  - type: textarea
+    id: trick
+    attributes:
+      label: What should it have flagged?
+    validations:
+      required: true

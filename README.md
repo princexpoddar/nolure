@@ -118,6 +118,10 @@ This covers only the 3-year rule. Companies can delete data earlier under their 
 
 Leaving links out of customer messages isn't new. [Lenny Zeltser](https://zeltser.com/customer-emails-like-phishing) wrote about it years ago, and [Singapore's banks agreed to drop them](https://www.mas.gov.sg/news/media-releases/2022/mas-and-abs-announce-measures-to-bolster-the-security-of-digital-banking) from customer emails and SMS in 2022. nolure turns it into a check for India's erasure notices. To run the 3-year clock itself, see [dpdp-kit](https://github.com/yogesh2902/dpdp-kit).
 
+## Help out
+
+Got a scam message past it, or speak a language it doesn't? See [CONTRIBUTING](CONTRIBUTING.md).
+
 ## Licence
 
 MIT. Built with Claude Code for Irys Prove & Build.
