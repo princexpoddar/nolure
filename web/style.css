@@ -4,7 +4,8 @@
 [hidden] { display: none !important; }
 body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.5 "Segoe UI", system-ui, sans-serif; overflow-wrap: break-word; }
 .band { padding: 48px max(20px, calc((100vw - 1160px) / 2)); }
-.yellow { background: var(--yellow); padding-top: 20px; }
+.yellow { background: var(--yellow); }
+header.yellow { padding-top: 20px; }
 .black { background: var(--ink); color: #fff; color-scheme: dark; }
 .blue { background: var(--real); color: #fff; }
 h1, h2, nav strong { font-family: var(--big); font-weight: 700; font-stretch: 75%; letter-spacing: -.01em; text-wrap: balance; }
@@ -49,6 +50,17 @@ fieldset .pill { grid-column: 1 / -1; justify-self: start; }
 .copies p { margin: 0; background: var(--card); border-radius: 22px 22px 22px 5px; padding: 18px 20px; white-space: pre-line; overflow-wrap: anywhere; }
 mark { display: inline-block; max-width: 100%; background: var(--fake); color: #fff; border-radius: 4px; padding: 0 5px; }
 
+#tiles { display: flex; flex-wrap: wrap; gap: 12px; margin: 26px 0 20px; }
+#tiles button { width: 72px; height: 82px; border: 3px solid transparent; border-radius: 16px 16px 16px 4px; background: #fff; padding: 12px 10px; text-align: left; }
+#tiles button[aria-pressed="true"] { border-color: var(--ink); }
+#tiles i { display: block; height: 7px; border-radius: 4px; background: var(--line); margin-bottom: 8px; }
+#tiles i:nth-child(2) { width: 75%; }
+#tiles i:last-child { width: 55%; margin: 0; }
+#tiles .has-link i:last-child { width: 90%; background: var(--fake); }
+#notice-detail { min-height: 104px; margin-bottom: 20px; }
+#notice-detail h3 { font-size: 22px; margin-bottom: 4px; }
+#notice-detail p { margin-bottom: 6px; }
+.key { margin: 0; }
 .black input { width: auto; border-color: #fff; background: #000; }
 #timeline { position: relative; height: 64px; margin: 32px 0 24px; border-radius: 10px; overflow: hidden; background: #3a3932; }
 #timeline div { position: absolute; top: 0; bottom: 0; display: grid; place-items: center; font-weight: 600; font-size: 15px; text-align: center; line-height: 1.15; overflow: hidden; padding: 0 6px; }
@@ -60,4 +72,4 @@ pre { overflow-x: auto; background: #0c2a9c; border-radius: 10px; padding: 18px 
 footer { font-size: 15px; color: var(--soft); }
 footer p { margin: 0; }
 @media (max-width: 860px) { .tool { grid-template-columns: 1fr; gap: 36px; } }
-@media (max-width: 560px) { .copies { grid-template-columns: 1fr; } .band { padding-top: 36px; padding-bottom: 36px; } .yellow { padding-top: 12px; } nav { margin-bottom: 20px; } }
+@media (max-width: 560px) { .copies { grid-template-columns: 1fr; } .band { padding-top: 36px; padding-bottom: 36px; } header.yellow { padding-top: 12px; } nav { margin-bottom: 20px; } }
