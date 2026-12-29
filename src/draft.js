@@ -9,6 +9,22 @@ const DEFAULT_DATA = { en: 'your personal data', hi: 'आपका निजी 
 
 export const LANGUAGES = Object.keys(TEMPLATES);
 
+const LIMITS = { company: 60, data: 200 };
+
+/** Why a company name or data list isn't safe to put in a notice, if it isn't. */
+function problemWith(name, value) {
+  if (!value.trim()) return 'is blank';
+  if (value.length > LIMITS[name]) return `is longer than ${LIMITS[name]} characters`;
+  // Zero-width joiners stay, because Indian scripts need them.
+  if (/[\p{Cc}\u034f\ufe00-\ufe0f\u{e0000}-\u{e01ef}]|(?![\u200c\u200d])\p{Cf}/u.test(value)) return 'has hidden characters in it';
+  const plain = value.normalize('NFKC');
+  if (/[^\s.]{2}[.。।·․•‧∙⋅۔˙ꓸ⸳։][\p{L}\p{N}]|[^\s.]\.\p{L}{2}|\s\.\p{L}|\S\s+dot\s+\p{L}{2}|[([{]\s*dot\b|\p{N}[.。।·․•‧∙⋅]\p{N}/u.test(plain)) return 'looks like it has a web address in it';
+  // Years are fine, as in "your orders from 2021 to 2023".
+  const digits = plain.replace(/(?<!\p{N})(?:19|20)\d\d(?:-\d\d)?(?!\p{N})/gu, '').match(/\p{N}/gu) ?? [];
+  if (digits.length > 4) return 'looks like it has a phone number or code in it';
+  return undefined;
+}
+
 function fill(template, values) {
   return template.replace(/\{(\w+)\}/g, (slot, name) => {
     if (!values[name]) throw new TypeError(`${slot} is not filled in`);
@@ -27,11 +43,17 @@ export function draftNotice({ company, date, data, lang = 'en' }) {
   if (!company || !date) throw new TypeError('company and date are required');
   if (!Object.hasOwn(TEMPLATES, lang)) throw new RangeError(`No template for "${lang}". Use ${LANGUAGES.join(' or ')}.`);
   parseDate(date);
+  for (const [name, value] of Object.entries({ company, ...(data && { data }) })) {
+    const problem = problemWith(name, value);
+    if (problem) throw new RangeError(`The ${name} ${problem}`);
+  }
   if (date < EARLIEST_ERASURE) throw new RangeError(`Under the 3-year rule nothing can be erased before ${EARLIEST_ERASURE}`);
   return rejectLures(fill(TEMPLATES[lang], { company, date: longDate(date, lang), data: data || DEFAULT_DATA[lang] }));
 }
 
-const squash = (text) => text.replace(/^\ufeff/, '').replace(/\s+/g, ' ').trim();
+// Only blank lines are flexible. Any other change in spacing can push words apart,
+// such as "Never" and "share an OTP".
+const squash = (text) => text.replace(/^\ufeff/, '').trim().replace(/(?:\r?\n)+/g, '\n');
 
 /**
  * True only if the message is exactly the approved wording. The company, data
@@ -40,7 +62,11 @@ const squash = (text) => text.replace(/^\ufeff/, '').replace(/\s+/g, ' ').trim()
  */
 export function isApproved(message, { company, data, template } = {}) {
   if (template !== undefined && !template.includes('{date}')) throw new TypeError('A template needs a {date}');
-  return LANGUAGES.some((lang) => findDates(message).some((date) => {
+  if (company && problemWith('company', company)) return false;
+  if (data && problemWith('data', data)) return false;
+  if (findLures(message).length) return false;
+  const dates = [...new Set(findDates(message))];
+  return LANGUAGES.some((lang) => dates.some((date) => {
     if (date < EARLIEST_ERASURE) return false;
     const expected = fill(template ?? TEMPLATES[lang], { company, date: longDate(date, lang), data: data || DEFAULT_DATA[lang] });
     return squash(expected) === squash(message) && findLures(expected).length === 0;

@@ -58,6 +58,14 @@ node cli.js dates 2024-03-01                                     # when the 3-ye
 
 The web page shows your notice next to a scammer's version of it. There's also a [30-second quiz](https://princexpoddar.github.io/nolure/quiz.html) to see if you'd trust the links the AI tools trusted. Both run entirely in your browser, so what you paste or answer is never sent anywhere.
 
+Let your AI assistant use it, so it checks a notice while writing it:
+
+```
+claude mcp add nolure -- npx -y github:princexpoddar/nolure mcp --company Acme
+```
+
+It works with any assistant that supports [MCP](https://modelcontextprotocol.io). Your assistant can draft a notice, but only the exact approved wording passes. You set the company name and data when you start it, so the assistant can't slip anything in through them.
+
 As a GitHub Action:
 
 ```yaml
@@ -83,6 +91,8 @@ isApproved(notice, { company: 'Acme' });           // true only for the approved
 `lint` doesn't try to judge your notice. It builds the approved wording from the company name and data list you give it, and passes the file only if it matches. The one thing it reads from the file is the date, which has to be real and not before 13 November 2028.
 
 So any other wording fails, including wording that's harmless. To use your own, have someone check it, save it with a `{date}` gap (plus `{company}` and `{data}` if you want them) and pass it with `--template file.txt`.
+
+Spacing counts too, so don't wrap lines in the middle of a paragraph. If your name ends like a web address, leave the ending off: `Shaadi`, not `Shaadi.com`.
 
 The first version filled those gaps from the notice itself. A review got "share your OTP with our agent" through the data list, so I rebuilt it. Those tricks are now tests.
 
