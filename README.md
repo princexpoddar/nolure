@@ -1,6 +1,6 @@
 # nolure
 
-Big apps in India will soon have to warn you before erasing your data. nolure checks that the warning has no link, number or code a scammer could swap. **[Try it in your browser](https://princexpoddar.github.io/nolure/)**
+Big apps in India will soon have to warn you before erasing your data. nolure checks that the warning has no link, number or code a scammer could swap. **[Try it in your browser](https://princexpoddar.github.io/nolure/)** or **[watch the 3-minute demo](https://youtu.be/WwUiWHWg9h0)**.
 
 [![Two copies of the same notice. The scammer's has a different login link.](web/preview.png)](https://princexpoddar.github.io/nolure/)
 
@@ -34,6 +34,8 @@ I also wrote [12 test notices](data/ai-test-prompt.txt) for four made-up compani
 | Irys, 2028 dates | scam | scam | scam |
 
 Irys looked the rule up and decided 2028 was too early, which is one of the two readings [below](#the-dates). With [2030 dates](data/ai-test-prompt-2030.txt), all four trusted every link that just had the company's name in it, though none could know who owned it. That's one run per date on ChatGPT (free), Gemini and Irys, and four Claude runs ([all answers](data/ai-test.csv)). Most runs had all 12 messages in one chat, so the tools could compare them. Treat it as a hint.
+
+People didn't do better. I sent 26 people I know a [quiz](https://princexpoddar.github.io/nolure/quiz.html) with four of those notices and asked how many they'd marked real: 3 said one, 5 said two, 7 said three and 11 said all four. Three of the four have a link, so **at least 23 of the 26 trusted one that could have been fake**. I only have the number each person sent me, and they don't stand for everyone in India.
 
 ## How big is this?
 
